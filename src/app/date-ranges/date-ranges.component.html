@@ -1,0 +1,188 @@
+<!-- Header -->
+<header class="header">
+  <div class="header-content">
+    <h1>MiniML - Predictive Quality Control</h1>
+    <div class="logo">ABB</div>
+  </div>
+  <div class="subtitle">Simplified Frontend</div>
+</header>
+
+<!-- Step Navigation -->
+<nav class="step-navigation">
+  <div class="step-container">
+    @for (step of getSteps(); track step.number) {
+      <div class="step" [class.active]="step.active">
+        <span class="step-number">{{ step.number }}</span>
+        <span class="step-title">{{ step.title }}</span>
+      </div>
+    }
+  </div>
+  <div class="step-indicator">Step {{ currentStep() }} of {{ totalSteps }}</div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="content-container">
+    <h2>Date Range Selection</h2>
+    
+    <!-- Date Range Cards -->
+    <div class="date-range-cards">
+      <!-- Training Period -->
+      <div class="period-card">
+        <h3>Training Period</h3>
+        <div class="date-inputs">
+          <div class="date-input">
+            <label>Start Date:</label>
+            <input 
+              type="date" 
+              [value]="trainingPeriod().startDate"
+              (change)="onTrainingStartDateChange($event)"
+            >
+          </div>
+          <div class="date-input">
+            <label>End Date:</label>
+            <input 
+              type="date" 
+              [value]="trainingPeriod().endDate"
+              (change)="onTrainingEndDateChange($event)"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Testing Period -->
+      <div class="period-card">
+        <h3>Testing Period</h3>
+        <div class="date-inputs">
+          <div class="date-input">
+            <label>Start Date:</label>
+            <input 
+              type="date" 
+              [value]="testingPeriod().startDate"
+              (change)="onTestingStartDateChange($event)"
+            >
+          </div>
+          <div class="date-input">
+            <label>End Date:</label>
+            <input 
+              type="date" 
+              [value]="testingPeriod().endDate"
+              (change)="onTestingEndDateChange($event)"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulation Period -->
+      <div class="period-card">
+        <h3>Simulation Period</h3>
+        <div class="date-inputs">
+          <div class="date-input">
+            <label>Start Date:</label>
+            <input 
+              type="date" 
+              [value]="simulationPeriod().startDate"
+              (change)="onSimulationStartDateChange($event)"
+            >
+          </div>
+          <div class="date-input">
+            <label>End Date:</label>
+            <input 
+              type="date" 
+              [value]="simulationPeriod().endDate"
+              (change)="onSimulationEndDateChange($event)"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Validation Message -->
+    @if (validationResult()) {
+      <div class="validation-message" [class.valid]="validationResult()!.isValid" [class.invalid]="!validationResult()!.isValid">
+        @if (validationResult()!.isValid) {
+          <span class="checkmark">✅</span>
+          <span>{{ validationResult()!.message }}</span>
+        } @else {
+          <span class="warning">❌</span>
+          <span>{{ validationResult()!.message }}</span>
+        }
+      </div>
+    }
+
+    @if (validationError()) {
+      <div class="validation-error">
+        <span class="warning">❌</span>
+        <span>{{ validationError() }}</span>
+      </div>
+    }
+
+    <!-- Period Summary Cards -->
+    @if (validationResult()?.summary) {
+      <div class="summary-cards">
+        <div class="summary-card">
+          <h4>Training Period</h4>
+          <div class="summary-content">
+            <div class="summary-value">{{ validationResult()!.summary!.training.days }} days</div>
+            <div class="summary-range">{{ validationResult()!.summary!.training.range }}</div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h4>Testing Period</h4>
+          <div class="summary-content">
+            <div class="summary-value">{{ validationResult()!.summary!.testing.days }} days</div>
+            <div class="summary-range">{{ validationResult()!.summary!.testing.range }}</div>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h4>Simulation Period</h4>
+          <div class="summary-content">
+            <div class="summary-value">{{ validationResult()!.summary!.simulation.days }} days</div>
+            <div class="summary-range">{{ validationResult()!.summary!.simulation.range }}</div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Chart Section -->
+    @if (showChart()) {
+      <div class="chart-section">
+        <h3>Selected Date Ranges Summary</h3>
+        <div class="chart-container">
+          <canvas baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="barChartType">
+          </canvas>
+        </div>
+      </div>
+    }
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button 
+        class="btn-validate" 
+        (click)="validateRanges()"
+        [disabled]="isValidating()">
+        @if (isValidating()) {
+          <span class="loading-spinner"></span>
+        }
+        Validate Ranges
+      </button>
+      
+      @if (validationResult()?.isValid) {
+        <button class="btn-next" (click)="nextStep()">Next</button>
+      }
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <span class="footer-text">MiniML POC</span>
+    <span class="footer-slogan">ENGINEERED TO OUTRUN</span>
+  </div>
+</footer>

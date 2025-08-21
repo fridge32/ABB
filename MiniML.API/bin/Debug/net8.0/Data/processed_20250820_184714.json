@@ -1,0 +1,13 @@
+{
+  "FileName": "sample_submission.csv",
+  "ProcessedAt": "2025-08-20T18:47:14.1865542Z",
+  "Metadata": {
+    "Name": "sample_submission.csv",
+    "Size": "10.8 MB",
+    "Records": 1183748,
+    "Columns": 3,
+    "PassRate": "0%",
+    "DateRange": "2021-01-01 to 2021-01-14",
+    "DownloadUrl": "/api/download-original/sample_submission.csv"
+  }
+}

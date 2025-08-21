@@ -1,0 +1,126 @@
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <h1 class="main-title">MiniML - Predictive Quality Control</h1>
+    <p class="subtitle">Simplified Frontend</p>
+  </div>
+  <div class="header-right">
+    <div class="abb-logo">ABB</div>
+  </div>
+</header>
+
+<!-- Step Navigation -->
+<nav class="step-navigation">
+  <div class="step-container">
+    @for (step of getSteps(); track step.number) {
+      <div class="step-item" [class.active]="step.active">
+        <span class="step-number">{{ step.number }}</span>
+        <span class="step-title">{{ step.title }}</span>
+      </div>
+    }
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="content-header">
+    <h2 class="section-title">Upload Dataset</h2>
+    <span class="step-indicator">Step 1 of 4</span>
+  </div>
+
+  <div class="upload-area" 
+       [class.drag-over]="false"
+       (dragover)="onDragOver($event)"
+       (dragleave)="onDragLeave($event)"
+       (drop)="onDrop($event)">
+    
+    @if (isUploading()) {
+      <!-- Loading State -->
+      <div class="upload-loading">
+        <div class="loading-spinner"></div>
+        <h3 class="upload-title">Processing your file...</h3>
+        <p class="upload-description">Please wait while we analyze your CSV dataset</p>
+      </div>
+    } @else if (!isFileUploaded()) {
+      <!-- Empty Upload State -->
+      <div class="upload-empty">
+        <div class="upload-icon">📁</div>
+        <h3 class="upload-title">Upload your CSV file</h3>
+        <p class="upload-description">Click to select a CSV file or drag and drop</p>
+        <div class="file-input-container">
+          <input 
+            type="file" 
+            id="fileInput" 
+            accept=".csv" 
+            (change)="onFileSelected($event)"
+            class="file-input"
+          >
+          <label for="fileInput" class="btn-choose-file">Choose File</label>
+        </div>
+        @if (uploadError()) {
+          <div class="error-message">
+            <span class="error-icon">⚠️</span>
+            {{ uploadError() }}
+          </div>
+        }
+      </div>
+    } @else {
+      <!-- File Info Display -->
+      <div class="file-info-grid">
+        <!-- CSV File Card -->
+        <div class="info-card">
+          <div class="card-icon">📄</div>
+          <div class="card-title">CSV File</div>
+          <div class="card-value clickable" (click)="downloadOriginalFile()">
+            {{ uploadedFile().name }}
+          </div>
+          <div class="card-subtitle">{{ uploadedFile().size }}</div>
+        </div>
+
+        <!-- Records Card -->
+        <div class="info-card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">Records</div>
+          <div class="card-value">{{ uploadedFile().records.toLocaleString() }}</div>
+        </div>
+
+        <!-- Columns Card -->
+        <div class="info-card">
+          <div class="card-icon">📋</div>
+          <div class="card-title">Columns</div>
+          <div class="card-value">{{ uploadedFile().columns }}</div>
+        </div>
+
+        <!-- Pass Rate Card -->
+        <div class="info-card">
+          <div class="card-icon">✅</div>
+          <div class="card-title">Pass Rate</div>
+          <div class="card-value">{{ uploadedFile().passRate }}</div>
+        </div>
+
+        <!-- Date Range Card -->
+        <div class="info-card">
+          <div class="card-icon">📅</div>
+          <div class="card-title">Date Range</div>
+          <div class="card-value">{{ uploadedFile().dateRange }}</div>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (isFileUploaded()) {
+    <div class="action-buttons">
+      <button class="btn-next" (click)="nextStep()">Next</button>
+    </div>
+  }
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-gradient">
+    <span class="footer-text">ENGINEERED TO OUTRUN</span>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-subtitle">MiniML POC</span>
+  </div>
+</footer>
